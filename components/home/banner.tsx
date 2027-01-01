@@ -144,11 +144,63 @@ function Field({
 }
 
 /* ------------------------------------------------------------------ */
+/*  Slide content (server fallback aur Swiper dono use karte hain)     */
+/* ------------------------------------------------------------------ */
+
+function SlideContent({ s, first }: { s: Slide; first: boolean }) {
+  const Tag = first ? "h1" : "h2";
+
+  return (
+    <>
+      <Tag className="max-w-[18ch] text-[2.1rem] font-semibold leading-[1.1] tracking-tight text-white sm:max-w-[22ch] sm:text-5xl lg:text-[3.35rem]">
+        {s.title}
+      </Tag>
+      <p className="mt-5 max-w-[56ch] text-[15.5px] leading-relaxed text-slate-200 sm:text-base">
+        {s.text}
+      </p>
+
+      <ul className="mt-7 flex max-w-[640px] flex-wrap gap-2.5">
+        {s.chips.map((c) => (
+          <li key={c.label}>
+            <Link
+              href={c.href}
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white transition hover:border-white hover:bg-white hover:text-[#0A2342] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              {c.flag && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={`https://flagcdn.com/w20/${c.flag}.png`}
+                  srcSet={`https://flagcdn.com/w40/${c.flag}.png 2x`}
+                  width={20}
+                  height={15}
+                  alt=""
+                  className="h-[15px] w-5 rounded-[2px] object-cover"
+                />
+              )}
+              {c.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <Link
+        href={s.cta.href}
+        className="group mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-[14px] font-semibold text-[#0A2342] transition hover:bg-[#D9B26A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      >
+        {s.cta.label}
+        <HiOutlineArrowRight className="text-base transition-transform duration-200 group-hover:translate-x-0.5" />
+      </Link>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /*  Banner (Swiper JS)                                                 */
 /* ------------------------------------------------------------------ */
 
 function Banner({ onSubmit }: BannerProps) {
   const swiperRef = useRef<SwiperClass | null>(null);
+  const [mounted, setMounted] = useState(false);
   const [active, setActive] = useState(0);
   const [hovering, setHovering] = useState(false);
   const [formFocused, setFormFocused] = useState(false);
@@ -169,6 +221,11 @@ function Banner({ onSubmit }: BannerProps) {
 
   const slide = SLIDES[active];
   const options = slide.chips.map((c) => c.label);
+
+  // Swiper sirf browser mein load hoga (build ke time nahi)
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -249,14 +306,14 @@ function Banner({ onSubmit }: BannerProps) {
   return (
     <section
       aria-label="Study abroad counselling"
-      className="relative  overflow-hidden bg-[#0A2342]/70 text-white"
+      className="relative overflow-hidden bg-[#0A2342]/70 text-white"
     >
       <Image
         src={banner}
         alt="Banner"
         fill
         sizes="100vw"
-        className="absolute inset-0 -z-20 object-cover "
+        className="absolute inset-0 -z-20 object-cover"
       />
       {/* Optional photos, crossfading with the slides */}
       {/* {SLIDES.map(
@@ -275,7 +332,6 @@ function Banner({ onSubmit }: BannerProps) {
             />
           )
       )} */}
-   
 
       <div className="mx-auto grid max-w-360 items-center gap-10 px-4 pb-14 pt-12 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-20 lg:pt-16">
         {/* ============ LEFT: Swiper slides ============ */}
@@ -286,74 +342,40 @@ function Banner({ onSubmit }: BannerProps) {
           onFocus={() => setHovering(true)}
           onBlur={() => setHovering(false)}
         >
-          <Swiper
-            modules={[Autoplay, EffectFade, Keyboard]}
-            effect="fade"
-            fadeEffect={{ crossFade: true }}
-            loop
-            speed={550}
-            keyboard={{ enabled: true }}
-            autoplay={{
-              delay: AUTOPLAY_MS,
-              disableOnInteraction: false,
-              pauseOnMouseEnter: true,
-            }}
-            onSwiper={(swiper) => {
-              swiperRef.current = swiper;
-            }}
-            onSlideChange={(swiper) => {
-              setActive(swiper.realIndex);
-            }}
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Programs we help with"
-          >
-            {SLIDES.map((s, i) => {
-              const Tag = (i === 0 ? "h1" : "h2") as "h1" | "h2";
-              return (
+          {mounted ? (
+            <Swiper
+              modules={[Autoplay, EffectFade, Keyboard]}
+              effect="fade"
+              fadeEffect={{ crossFade: true }}
+              loop
+              initialSlide={active}
+              speed={550}
+              keyboard={{ enabled: true }}
+              autoplay={{
+                delay: AUTOPLAY_MS,
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }}
+              onSwiper={(swiper) => {
+                swiperRef.current = swiper;
+                if (paused) swiper.autoplay.stop();
+              }}
+              onSlideChange={(swiper) => {
+                setActive(swiper.realIndex);
+              }}
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Programs we help with"
+            >
+              {SLIDES.map((s, i) => (
                 <SwiperSlide key={s.id}>
-                  <Tag className="max-w-[18ch] text-[2.1rem] font-semibold leading-[1.1] tracking-tight text-white sm:max-w-[22ch] sm:text-5xl lg:text-[3.35rem]">
-                    {s.title}
-                  </Tag>
-                  <p className="mt-5 max-w-[56ch] text-[15.5px] leading-relaxed text-slate-200 sm:text-base">
-                    {s.text}
-                  </p>
-
-                  <ul className="mt-7 flex max-w-[640px] flex-wrap gap-2.5">
-                    {s.chips.map((c) => (
-                      <li key={c.label}>
-                        <Link
-                          href={c.href}
-                          className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white transition hover:border-white hover:bg-white hover:text-[#0A2342] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                        >
-                          {c.flag && (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
-                              src={`https://flagcdn.com/w20/${c.flag}.png`}
-                              srcSet={`https://flagcdn.com/w40/${c.flag}.png 2x`}
-                              width={20}
-                              height={15}
-                              alt=""
-                              className="h-[15px] w-5 rounded-[2px] object-cover"
-                            />
-                          )}
-                          {c.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Link
-                    href={s.cta.href}
-                    className="group mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-[14px] font-semibold text-[#0A2342] transition hover:bg-[#D9B26A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  >
-                    {s.cta.label}
-                    <HiOutlineArrowRight className="text-base transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </Link>
+                  <SlideContent s={s} first={i === 0} />
                 </SwiperSlide>
-              );
-            })}
-          </Swiper>
+              ))}
+            </Swiper>
+          ) : (
+            <SlideContent s={SLIDES[0]} first />
+          )}
 
           {/* Controls */}
           <div className="mt-9 flex items-center gap-4">
@@ -418,7 +440,7 @@ function Banner({ onSubmit }: BannerProps) {
                   Talk to a counsellor
                 </h2>
                 <p className="mt-1 text-[13.5px] text-slate-600">
-                  Free one-on-one session for {slide.interest.toLowerCase()}.
+                  Free one-on-one session for {slide.interest}.
                 </p>
 
                 <form
@@ -435,7 +457,7 @@ function Banner({ onSubmit }: BannerProps) {
                       onChange={set("name")}
                       aria-invalid={!!errors.name}
                       aria-describedby={errors.name ? "bn-name-error" : undefined}
-                      placeholder="As on your 10th marksheet"
+                      placeholder="Enter your name"
                       className={inputCls}
                     />
                   </Field>
