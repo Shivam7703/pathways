@@ -249,11 +249,17 @@ function Banner({ onSubmit }: BannerProps) {
   return (
     <section
       aria-label="Study abroad counselling"
-      className="relative isolate overflow-hidden bg-[#061A33]/90  text-white"
+      className="relative  overflow-hidden bg-[#0A2342]/70 text-white"
     >
-      <Image src={banner} alt="Banner" fill className="object-cover absolute opacity-30 -z-2" />
+      <Image
+        src={banner}
+        alt="Banner"
+        fill
+        sizes="100vw"
+        className="absolute inset-0 -z-20 object-cover "
+      />
       {/* Optional photos, crossfading with the slides */}
-      {SLIDES.map(
+      {/* {SLIDES.map(
         (s, i) =>
           s.image && (
             <Image
@@ -268,43 +274,10 @@ function Banner({ onSubmit }: BannerProps) {
               }`}
             />
           )
-      )}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,#061A33_30%,rgba(6,26,51,0.88)_60%,rgba(6,26,51,0.6))]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-[radial-gradient(55%_80%_at_88%_15%,rgba(8,118,206,0.28),transparent)]"
-      />
+      )} */}
+   
 
-      {/* The pathway: a dashed route rising to the upper right */}
-      {/* <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 640"
-        preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-0 -z-10 h-full w-full"
-      >
-        <path
-          d="M -40 600 C 280 590 520 330 820 240 S 1240 70 1500 30"
-          fill="none"
-          stroke="rgba(255,255,255,0.22)"
-          strokeWidth="1.5"
-          strokeDasharray="2 10"
-          strokeLinecap="round"
-        />
-        <circle cx="820" cy="240" r="5" fill="#D9B26A" />
-        <circle
-          cx="820"
-          cy="240"
-          r="14"
-          fill="none"
-          stroke="#D9B26A"
-          strokeOpacity="0.35"
-        />
-      </svg> */}
-
-      <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-4 pb-14 pt-12 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-20 lg:pt-16">
+      <div className="mx-auto grid max-w-360 items-center gap-10 px-4 pb-14 pt-12 lg:grid-cols-12 lg:gap-12 lg:px-8 lg:pb-20 lg:pt-16">
         {/* ============ LEFT: Swiper slides ============ */}
         <div
           className="min-w-0 lg:col-span-7"
@@ -351,7 +324,7 @@ function Banner({ onSubmit }: BannerProps) {
                       <li key={c.label}>
                         <Link
                           href={c.href}
-                          className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white transition hover:border-white hover:bg-white hover:text-[#0A2342] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                          className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white transition hover:border-white hover:bg-white hover:text-[#0A2342] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                         >
                           {c.flag && (
                             // eslint-disable-next-line @next/next/no-img-element
@@ -372,7 +345,7 @@ function Banner({ onSubmit }: BannerProps) {
 
                   <Link
                     href={s.cta.href}
-                    className="group mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-[14px] font-semibold text-[#0A2342] transition hover:bg-[#D9B26A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    className="group mt-8 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-[14px] font-semibold text-[#0A2342] transition hover:bg-[#D9B26A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
                     {s.cta.label}
                     <HiOutlineArrowRight className="text-base transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -389,7 +362,7 @@ function Banner({ onSubmit }: BannerProps) {
                 type="button"
                 aria-label="Previous slide"
                 onClick={() => go(active - 1)}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/25 text-xs text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/25 text-xs text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <FaChevronLeft />
               </button>
@@ -397,7 +370,7 @@ function Banner({ onSubmit }: BannerProps) {
                 type="button"
                 aria-label="Next slide"
                 onClick={() => go(active + 1)}
-                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/25 text-xs text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/25 text-xs text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <FaChevronRight />
               </button>
@@ -410,7 +383,7 @@ function Banner({ onSubmit }: BannerProps) {
                   aria-label={`Show ${s.interest}`}
                   aria-current={i === active}
                   onClick={() => go(i)}
-                  className={`h-1.5 rounded-full transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+                  className={`h-1.5 rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                     i === active
                       ? "w-8 bg-[#D9B26A]"
                       : "w-3 bg-white/35 hover:bg-white/60"
@@ -541,7 +514,7 @@ function Banner({ onSubmit }: BannerProps) {
                   <button
                     type="submit"
                     disabled={status === "sending"}
-                    className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#B91C2C] text-[14.5px] font-semibold text-white transition hover:bg-[#9F1623] disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C2C]"
+                    className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#B91C2C] text-[14.5px] font-semibold text-white transition hover:bg-[#9F1623] disabled:cursor-not-allowed disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B91C2C]"
                   >
                     {status === "sending"
                       ? "Sending..."
