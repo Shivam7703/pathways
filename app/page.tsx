@@ -1,3 +1,4 @@
+import ClientOnly from "@/components/global/ClientOnly";
 import About from "@/components/home/about";
 import Banner from "@/components/home/banner";
 import WhyChooseUs from "@/components/home/choose";
@@ -13,17 +14,23 @@ import SuccessStories from "@/components/home/successstory";
 export default function Home() {
   return (
     <>
-     <Banner/>
-     <About/>
-     <Stats/>
-     <Destinations/>
-     <WhyChooseUs/>
-     <Services/>
-     <PopularCourses/>
-     <Scholarship/>
-     <StudyJourney/>
-     <SuccessStories />
-     <FaqSection/>
+      <Banner />
+      <About />
+      <Stats />
+      <ClientOnly fallback={<div className="min-h-150" />}>
+        <Destinations />
+      </ClientOnly>
+      <WhyChooseUs />
+      <Services />
+      <ClientOnly fallback={<div className="min-h-150" />}>
+        <PopularCourses />
+      </ClientOnly>
+      <Scholarship />
+      <StudyJourney />
+      <ClientOnly fallback={<div className="min-h-125" />}>
+        <SuccessStories />
+      </ClientOnly>
+      <FaqSection />
     </>
   );
 }
